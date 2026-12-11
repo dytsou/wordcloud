@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@cloudflare/vite-plugin": "1.70.2",
+    "@cloudflare/vite-plugin": "1.72.1",
     "@playwright/test": "1.65.1",
     "@redocly/cli": "2.86.0",
     "@types/node": "26.6.11",
@@ -49,6 +49,6 @@
     "typescript": "7.0.2",
     "vite": "8.4.0",
     "vitest": "5.1.2",
-    "wrangler": "4.169.1"
+    "wrangler": "4.171.1"
   }
 }
