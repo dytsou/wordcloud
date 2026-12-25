@@ -121,6 +121,8 @@
       "**",
       "!dist/**",
       "!.wrangler/**",
+      "!.cloudflare/**",
+      "!public/api/**",
       "!node_modules/**",
       "!worker-configuration.d.ts"
     ]

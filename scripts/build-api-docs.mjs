@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const nodeProcess = globalThis.process;
 const rootDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const outputDirectory = resolve(rootDirectory, "dist", "client", "api");
+// Under public/ so `vite build` copies it into the prebuilt Worker assets.
+const outputDirectory = resolve(rootDirectory, "public", "api");
 const require = createRequire(import.meta.url);
 
 function run(command, args) {
@@ -37,7 +38,7 @@ await run(pnpmCommand, [
   "bundle",
   "openapi.yaml",
   "--output",
-  "dist/client/api/openapi.yaml",
+  "public/api/openapi.yaml",
 ]);
 
 const swaggerUiDirectory = dirname(require.resolve("swagger-ui-dist"));

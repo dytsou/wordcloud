@@ -462,7 +462,7 @@ async function main() {
   }
 
   requireFile("package.json", "package.json");
-  requireFile("wrangler.toml", "Wrangler 設定");
+  requireFile("cloudflare.config.ts", "Cloudflare 設定");
   requireCommand("pnpm", "https://pnpm.io/installation");
   requireCommand("git", "https://git-scm.com/downloads");
   requireCommand("gh", "https://cli.github.com/");

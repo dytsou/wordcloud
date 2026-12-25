@@ -8,16 +8,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-function resolveWranglerCli() {
+function resolveCfCli() {
   const require = createRequire(import.meta.url);
-  // Resolve via package.json — wrangler does not export bin/ in package exports.
-  return resolve(
-    dirname(require.resolve("wrangler/package.json")),
-    "bin/wrangler.js",
-  );
+  return resolve(dirname(require.resolve("cf/package.json")), "bin/cf");
 }
 
-/** Redact workers.dev URLs and Version IDs from Wrangler deploy logs. */
+/** Redact workers.dev URLs and Version IDs from deploy logs. */
 export function redactDeployOutput(text) {
   return text
     .replaceAll(/https:\/\/\S+\.workers\.dev/gi, "[workers.dev URL redacted]")
@@ -35,10 +31,11 @@ function pipeRedacted(stream, write) {
 }
 
 function main() {
-  // Spawn Node + resolved Wrangler entry (no PATH lookup for the executable).
+  // Spawn Node + resolved cf entry (no PATH lookup for the executable).
+  // --prebuilt: deploy the .cloudflare/output produced by `vite build`.
   const child = spawn(
     process.execPath,
-    [resolveWranglerCli(), "deploy", ...process.argv.slice(2)],
+    [resolveCfCli(), "deploy", "--prebuilt", ...process.argv.slice(2)],
     {
       cwd: root,
       env: process.env,

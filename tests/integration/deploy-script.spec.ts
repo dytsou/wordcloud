@@ -19,13 +19,13 @@ const packageJson = JSON.parse(
 describe("Deployment helper", () => {
   it("exposes local and GitHub deployment entry points", () => {
     expect(packageJson.scripts).toMatchObject({
-      deploy: "node scripts/wrangler-deploy.mjs",
+      deploy: "node scripts/cf-deploy.mjs",
       "deploy:release": "node scripts/deploy.mjs",
       "deploy:github": "node scripts/deploy.mjs --github",
     });
   });
 
-  it("redacts workers.dev URLs and Version IDs from Wrangler deploy output", () => {
+  it("redacts workers.dev URLs and Version IDs from deploy output", () => {
     const sample = [
       "Deployed wordcloud triggers (0.42 sec)",
       "  https://wordcloud.example-subdomain.workers.dev",
@@ -41,7 +41,7 @@ describe("Deployment helper", () => {
       [
         "--input-type=module",
         "-e",
-        `import { redactDeployOutput } from ${JSON.stringify(resolve(root, "scripts/wrangler-deploy.mjs"))};
+        `import { redactDeployOutput } from ${JSON.stringify(resolve(root, "scripts/cf-deploy.mjs"))};
          const sample = ${JSON.stringify(sample)};
          const expected = ${JSON.stringify(expected)};
          const actual = redactDeployOutput(sample);
