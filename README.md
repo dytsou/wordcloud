@@ -1,8 +1,10 @@
-<p align="center">
-  <img src="public/favicon.svg" alt="wordcloud.download icon" width="88" />
-</p>
-
-<h1 align="center">wordcloud.download</h1>
+<div align="center">
+  <a href="https://github.com/dytsou/wordcloud" target="_blank" rel="noopener noreferrer">
+    <img
+      src="public/social-preview.svg"
+    />
+  </a>
+</div>
 
 <p align="center">
   <a href="https://github.com/dytsou/wordcloud/actions/workflows/ci.yml">
