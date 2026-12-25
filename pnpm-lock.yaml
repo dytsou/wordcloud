@@ -37,8 +37,8 @@ importers:
         specifier: 1.66.0
         version: 1.66.0
       '@redocly/cli':
-        specifier: 2.88.0
-        version: 2.88.0
+        specifier: 2.98.0
+        version: 2.98.0
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -592,9 +592,9 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@redocly/cli@2.88.0':
-    resolution: {integrity: sha512-Rto7RP7xsSkF9sYgnk8guexZ0e+nhKv9nwe04t4mIffQkxz9Dv4X1fgxwdk4FGTdassBrD2Hr+aFHvor74YfFg==}
-    engines: {node: '>=22.12.0 || >=20.19.0 <21.0.0', npm: '>=10'}
+  '@redocly/cli@2.98.0':
+    resolution: {integrity: sha512-06PxK6szK4CGsiy9xQbju5EGxvVl4mUsiOkmiLzjsE8zEk9Qq5NP1B9TN8nMad0R0bsA02jTvZJt5I8Z/4BXrA==}
+    engines: {node: '>=22.13.0', npm: '>=10'}
     hasBin: true
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
@@ -1794,7 +1794,7 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@redocly/cli@2.88.0': {}
+  '@redocly/cli@2.98.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     optional: true
