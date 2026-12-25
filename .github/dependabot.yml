@@ -16,6 +16,10 @@ updates:
         patterns:
           - "@cloudflare/*"
           - "wrangler"
+        # 2.x needs cloudflare.config.ts and a new build output; migrate on purpose.
+        ignore:
+          - dependency-name: "@cloudflare/vite-plugin"
+            update-types: ["version-update:semver-major"]
       build:
         patterns:
           - "@vitejs/*"
