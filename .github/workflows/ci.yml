@@ -37,20 +37,11 @@ jobs:
       - name: Run linter
         run: pnpm run lint
 
-      - name: Prepare Cloudflare type output directory
-        run: mkdir -p .wrangler
-
-      - name: Generate Cloudflare types
-        run: pnpm run cf-typegen
-
       - name: Run type check
         run: pnpm run typecheck
 
       - name: Run tests
         run: pnpm run test:ci
-
-      - name: Build application
-        run: pnpm run build
 
       - name: Validate OpenAPI contract
         run: pnpm run api:lint
@@ -58,22 +49,23 @@ jobs:
       - name: Generate online API documentation
         run: pnpm run api:build
 
+      - name: Build application
+        run: pnpm run build
+
       - name: Validate Wrangler deployment
         run: pnpm run wrangler:dry-run
 
       - name: Verify generated API documentation
         run: |
-          test -f dist/client/api/index.html
-          test -f dist/client/api/openapi.yaml
+          test -f public/api/index.html
+          test -f public/api/openapi.yaml
 
       - name: Upload build artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: dist
-          path: |
-            dist
-            .wrangler/deploy/config.json
+          path: .cloudflare/output
           include-hidden-files: true
           retention-days: 1
           if-no-files-found: error
@@ -117,11 +109,10 @@ jobs:
 
       - name: Verify deployment artifact
         run: |
-          test -f dist/client/index.html
-          test -f dist/wordcloud/wrangler.json
-          test -f .wrangler/deploy/config.json
-          test -f dist/client/api/index.html
-          test -f dist/client/api/openapi.yaml
+          test -f .cloudflare/output/v1/workers/default/worker.config.json
+          test -f .cloudflare/output/v1/workers/default/assets/index.html
+          test -f .cloudflare/output/v1/workers/default/assets/api/index.html
+          test -f .cloudflare/output/v1/workers/default/assets/api/openapi.yaml
 
       - name: Validate deployment artifact
         run: pnpm run wrangler:dry-run
